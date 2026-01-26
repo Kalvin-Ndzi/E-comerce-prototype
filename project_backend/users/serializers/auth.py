@@ -2,9 +2,7 @@ from drf_spectacular.utils import extend_schema_serializer
 from rest_framework import serializers
 from django.contrib.auth import authenticate
 from rest_framework.exceptions import AuthenticationFailed
-from project_backend.users import serializers
-from project_backend.users.models import User, UserRole, UserRole 
-from users.models import User 
+from users.models import User, UserRole, UserRole 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class LoginSerializer(serializers.Serializer):

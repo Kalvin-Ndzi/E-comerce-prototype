@@ -1,4 +1,3 @@
-# users/views/auth.py
 from django.contrib.auth import authenticate
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -6,11 +5,10 @@ from rest_framework.permissions import AllowAny
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.tokens import RefreshToken
 from drf_spectacular.utils import extend_schema_view
-from project_backend.users.permissions import IsAdminUserRole, IsVendorUserRole
-from project_backend.users.permissions import IsAdminUserRole
-from project_backend.users.serializers.users import AdminCreateUserSerializer
+from .permissions import IsAdminUserRole, IsVendorUserRole
+from .serializers.users import AdminCreateUserSerializer
 from users.serializers.auth import LoginSerializer, SignupSerializer 
-from serializers.users import UserSerializer, UserUpdateSerializer
+from .serializers.users import UserSerializer, UserUpdateSerializer
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny
 from users.utils import api_response

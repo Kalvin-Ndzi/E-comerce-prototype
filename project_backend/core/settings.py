@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'corsheaders',
 
     #local apps
+    'users',
 ]
 
 from datetime import timedelta
