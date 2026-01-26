@@ -154,3 +154,5 @@ class AdminCreateUserView(APIView):
             success=True,
             status=status.HTTP_201_CREATED
         )
+
+# add endpoint for all users GET
