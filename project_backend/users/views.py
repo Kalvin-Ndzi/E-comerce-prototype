@@ -5,6 +5,7 @@ from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.tokens import RefreshToken
 from drf_spectacular.utils import extend_schema_view
 from .permissions import IsAdminUserRole, IsVendorUserRole
+from .models import User
 from .serializers.users import AdminCreateUserSerializer
 from users.serializers.auth import LoginSerializer, SignupSerializer 
 from .serializers.users import UserSerializer, UserUpdateSerializer
@@ -68,7 +69,28 @@ class SignupView(generics.CreateAPIView):
             success=True,
             status=status.HTTP_201_CREATED
         )
-
+    
+#Logout
+class LogoutApiView(APIView):
+    def post(self, request):
+        try:
+            refresh_token = request.data["refresh"]
+            token = RefreshToken(refresh_token)
+            token.blacklist()
+            return api_response(
+                data="I dont know what to say here",
+                message="logged out",
+                success=True,
+                status=status.HTTP_205_RESET_CONTENT
+            )
+        except Exception as e:
+            return api_response(
+                data= str(e),
+                message='logout unsucessfull',
+                success=False,
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
 #/Me
 @extend_schema(
     responses={200: UserSerializer},
@@ -151,4 +173,16 @@ class AdminCreateUserView(APIView):
             status=status.HTTP_201_CREATED
         )
 
-# add endpoint for all users GET
+# all users GET
+class UserListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        users = User.objects.all()
+        serializer = UserSerializer(users, many=True)
+        return api_response(
+            data=serializer.data,
+            message='gotten all users',
+            success=True,
+            status=200
+        )
