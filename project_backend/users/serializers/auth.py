@@ -7,30 +7,6 @@ from project_backend.users.models import User, UserRole, UserRole
 from users.models import User 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
-
-class SignupSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(
-        write_only=True,
-        min_length=8,
-        style={'input_type': 'password'}
-    )
-
-    class Meta:
-        model = User
-        fields = [
-            'email',
-            'name',
-            'password',
-        ]
-
-    def create(self, validated_data):
-        password = validated_data.pop('password')
-        user = User.objects.create_user(
-            password=password,
-            **validated_data
-        )
-        return user
-
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(
@@ -83,12 +59,14 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         }
     ]
 )
+
 class SignupSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
         min_length=8,
         style={'input_type': 'password'}
     )
+
     photo = serializers.ImageField(write_only=True, required=False)
     role = serializers.ChoiceField(
         choices=UserRole.choices,
