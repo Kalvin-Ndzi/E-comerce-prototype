@@ -3,17 +3,25 @@ from users.models import User, UserRole, UserRole
 from drf_spectacular.utils import extend_schema_serializer 
 from .profiles import ProfileUpdateSerializer    
 
-# User Serializer
+from drf_spectacular.utils import extend_schema_serializer, OpenApiExample
+
 @extend_schema_serializer(
     examples=[
-        {
-            "id": 1,
-            "email": "user@example.com",
-            "name": "Jane Doe",
-            "role": "customer",
-            "profile": {"photo": None, "bio": "Hello!"},
-            "created_at": "2026-01-26T04:12:34Z"
-        }
+        OpenApiExample(
+            name="User Response Example",
+            value={
+                "id": 1,
+                "email": "user@example.com",
+                "name": "Jane Doe",
+                "role": "customer",
+                "profile": {
+                    "photo": None,
+                    "bio": "Hello!"
+                },
+                "created_at": "2026-01-26T04:12:34Z"
+            },
+            response_only=True,
+        )
     ]
 )
 class UserSerializer(serializers.ModelSerializer):

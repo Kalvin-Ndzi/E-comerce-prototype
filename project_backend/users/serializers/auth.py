@@ -1,4 +1,4 @@
-from drf_spectacular.utils import extend_schema_serializer
+from drf_spectacular.utils import extend_schema_serializer, OpenApiExample
 from rest_framework import serializers
 from django.contrib.auth import authenticate
 from rest_framework.exceptions import AuthenticationFailed
@@ -49,15 +49,17 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 # Signup Serializer
 @extend_schema_serializer(
     examples=[
-        {
-            "email": "newuser@example.com",
-            "name": "New User",
-            "password": "strongpassword123",
-            "photo": None  # Optional
-        }
+        OpenApiExample(
+            name="Signup Request Example",
+            value={
+                "email": "newuser@example.com",
+                "name": "New User",
+                "password": "strongpassword123"
+            },
+            request_only=True,
+        )
     ]
 )
-
 class SignupSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,

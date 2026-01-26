@@ -76,6 +76,12 @@ class User(AbstractBaseUser):
         """Logout handler placeholder"""
         pass
 
+    def has_perm(self, perm, obj = None):
+        return True 
+    
+    def has_module_perms(self, app_label):
+        return True 
+    
 #USER PROFILE
 class Profile(models.Model):
     """Extra user info like photo"""
