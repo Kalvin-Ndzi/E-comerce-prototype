@@ -9,6 +9,7 @@ class UserRole(models.TextChoices):
     CUSTOMER = "customer", "Customer"
     ADMIN = "admin", "Admin"
     VENDOR = "vendor", "Vendor"
+    GUEST = 'guest', "Guest"
 
 #CUSTOM USER MANAGER
 class UserManager(BaseUserManager):
