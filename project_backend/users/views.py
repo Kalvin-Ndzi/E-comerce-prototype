@@ -1,7 +1,6 @@
 from django.contrib.auth import authenticate
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.tokens import RefreshToken
 from drf_spectacular.utils import extend_schema_view
@@ -15,9 +14,6 @@ from users.utils import api_response
 from drf_spectacular.utils import extend_schema
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
-
-from users.utils import api_response
-from rest_framework import status 
 
 class LoginView(APIView):
     permission_classes = [AllowAny]
@@ -108,6 +104,7 @@ class MeView(APIView):
             status=status.HTTP_200_OK
         )
 
+# just an example, will be extended once products is built for management
 class AdminDashboardView(APIView):
     permission_classes = [IsAuthenticated, IsAdminUserRole]
 
@@ -118,7 +115,8 @@ class AdminDashboardView(APIView):
             success=True,
             status=status.HTTP_200_OK
         )
-    
+
+# just an example, will be extended once products is built for management
 class VendorDashboardView(APIView):
     permission_classes = [IsAuthenticated, IsVendorUserRole]
 

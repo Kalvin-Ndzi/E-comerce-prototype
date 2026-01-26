@@ -6,12 +6,12 @@ from .views import AdminCreateUserView
 
 urlpatterns = [
     # Public auth
-    path('auth/signup/', SignupView.as_view(), name='signup'),    # Register customer
-    path('auth/login/', LoginView.as_view(), name='login'),       # Login (JWT)
+    path('auth/signup/', SignupView.as_view(), name='signup'), 
+    path('auth/login/', LoginView.as_view(), name='login'),       
 
     # Authenticated user
-    path('me/', MeView.as_view(), name='me'),                     # Get/update profile
+    path('me/', MeView.as_view(), name='me'), 
 
     # Admin-only
-    path('admin/create-user/', AdminCreateUserView.as_view(), name='admin-create-user'),  # Create admin/vendor
+    path('admin/create-user/', AdminCreateUserView.as_view(), name='admin-create-user'),
 ]
