@@ -3,7 +3,6 @@ from django.conf import settings
 from products.models import Product
 
 # ORDER
-# --------------------
 class Order(models.Model):
     STATUS_CHOICES = (
         ("pending", "Pending"),
