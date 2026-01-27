@@ -23,8 +23,8 @@ class LoginView(APIView):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        email = serializer.validated_data['email']
-        password = serializer.validated_data['password']
+        email = serializer.validated_data["email"]
+        password = serializer.validated_data["password"]
 
         user = authenticate(
             request=request,
@@ -33,18 +33,22 @@ class LoginView(APIView):
         )
 
         if not user:
-            raise AuthenticationFailed('Invalid email or password')
+            raise AuthenticationFailed("Invalid email or password")
 
         if not user.is_active:
-            raise AuthenticationFailed('User account is disabled')
+            raise AuthenticationFailed("User account is disabled")
 
         refresh = RefreshToken.for_user(user)
 
-        return Response({
-            'refresh': str(refresh),
-            'access': str(refresh.access_token),
-            'user': UserSerializer(user).data
-        })
+        return api_response(
+            message="Login successful",
+            data={
+                "refresh": str(refresh),
+                "access": str(refresh.access_token),
+                "user": UserSerializer(user).data,
+            },
+            status=200,
+        )
     
 # Signup View
 @extend_schema(

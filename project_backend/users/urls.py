@@ -1,19 +1,18 @@
-# users/urls.py
 from django.urls import path
-from .views import SignupView, LoginView, LogoutApiView, UserListView
-from .views import MeView
-from .views import AdminCreateUserView
+from rest_framework_simplejwt.views import TokenRefreshView
+from .views import (
+    LoginView,
+    SignupView,
+    MeView,
+    AdminCreateUserView,
+)
 
 urlpatterns = [
-    # Public auth
-    path('auth/signup/', SignupView.as_view(), name='signup'), 
-    path('auth/login/', LoginView.as_view(), name='login'),
-    path('auth/logout/', LogoutApiView.as_view(), name='logout'),     
+    path("auth/login/", LoginView.as_view(), name="token-obtain"),
+    path("auth/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
+    path("auth/signup/", SignupView.as_view(), name="signup"),
 
-    # Authenticated user
-    path('me/', MeView.as_view(), name='me'), 
-    path('users/', UserListView.as_view(), name='users'),
+    path("me/", MeView.as_view(), name="profile-me"),
 
-    # Admin-only
-    path('admin/create-user/', AdminCreateUserView.as_view(), name='admin-create-user'),
+    path("admin/users/", AdminCreateUserView.as_view(), name="user-list"),
 ]
