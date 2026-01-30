@@ -46,6 +46,7 @@ INSTALLED_APPS = [
 
     #local apps
     'users',
+    'products',
 ]
 
 from datetime import timedelta

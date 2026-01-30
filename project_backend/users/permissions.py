@@ -1,25 +1,58 @@
 # users/permissions.py
+
 from rest_framework.permissions import BasePermission
+from project_backend.users.models import UserRole
 
-class IsAdminUserRole(BasePermission):
-    """
-    Allows access only to users with role ADMIN.
-    """
-    def has_permission(self, request, view):
-        return bool(request.user and request.user.is_authenticated and request.user.role == 'admin')
 
-class IsVendorUserRole(BasePermission):
+class HasUserRole(BasePermission):
     """
-    Allows access only to users with role VENDOR.
-    """
-    def has_permission(self, request, view):
-        return bool(request.user and request.user.is_authenticated and request.user.role == 'vendor')
+    Base permission class for role-based access control.
 
-class CanCreateOtherAdmin(BasePermission):
+    Child classes must define:
+        allowed_roles = [UserRole.ADMIN, UserRole.VENDOR, ...]
     """
-    Allows acces to the create admin endpoint
-    """
+    allowed_roles = []
+
     def has_permission(self, request, view):
-        return bool(request.user and request.user.is_authenticated and request.user.role == 'Admin')
-    
-# extend this to reflect all operations in the application
+        return (
+            request.user
+            and request.user.is_authenticated
+            and request.user.role in self.allowed_roles
+        )
+
+
+class IsAdminUserRole(HasUserRole):
+    """
+    Allows access only to ADMIN users.
+    """
+    allowed_roles = [UserRole.ADMIN]
+
+
+class IsVendorUserRole(HasUserRole):
+    """
+    Allows access only to VENDOR users.
+    """
+    allowed_roles = [UserRole.VENDOR]
+
+
+class IsAdminOrVendor(HasUserRole):
+    """
+    Allows access to ADMIN or VENDOR users.
+    Useful for product management.
+    """
+    allowed_roles = [UserRole.ADMIN, UserRole.VENDOR]
+
+
+class CanCreateOtherAdmin(HasUserRole):
+    """
+    Allows only ADMIN users to create other admins.
+    Explicit permission for sensitive operations.
+    """
+    allowed_roles = [UserRole.ADMIN]
+
+
+# NOTE:
+# - CUSTOMER and GUEST permissions are handled implicitly
+#   by NOT granting access unless explicitly allowed.
+# - Object-level permissions (e.g. vendor owns product)
+#   will be added later using has_object_permission().

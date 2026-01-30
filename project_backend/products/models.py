@@ -4,7 +4,8 @@ from django.conf import settings
 # CATEGORY
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(max_length=120, unique=True)
+
 
     #ALLOW NESTED CATEGORIES
     parent = models.ForeignKey(
@@ -38,6 +39,7 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     discount = models.IntegerField(blank=True, null=True)
+    discount_end_date = models.DateTimeField(blank=True, null=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -49,13 +51,16 @@ class Product(models.Model):
 class ProductVariant(models.Model):
     product = models.ForeignKey(
         Product,
-        related_name = 'ariant',
+        related_name='variants',
         on_delete=models.CASCADE
     )
     color = models.CharField(max_length=50)
     size = models.CharField(max_length=50)
-    image = models.ImageField(upload_to='products/')
-    stock = models.IntegerField() 
+    stock = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2) 
+
+    class Meta:
+        unique_together = ('product', 'color', 'size')
 
 #PRODUCT IMAGES
 class ProductImage(models.Model):
@@ -68,23 +73,32 @@ class ProductImage(models.Model):
     is_primary = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"Image for {self.product.name}"
-    
-# ProductReview
+        return f"Image for {self.product.product.name}"
+
 class ProductReview(models.Model):
     product = models.ForeignKey(
         Product,
-        related_name='reiews',
-        on_delete=models.CASCADE
-        )
-    text = models.TextField(null=True, blank=True)
-    rating = models.IntegerField(blank=True, null=True)
-
-# ProductHasFreeDeliery: indicates locations for which a product supports free deliery.
-class ProductHasFreeDeliery(models.Model):
-    product = models.ForeignKey(
-        Product,
-        related_nale='free_del',
+        related_name='reviews',
         on_delete=models.CASCADE
     )
-    location = models.TextField() # i will link it to the location class when i work on orders instead of textfield
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
+    text = models.TextField(blank=True)
+    rating = models.PositiveSmallIntegerField(
+        choices=[(i, i) for i in range(1, 6)]
+    )
+
+
+    class Meta:
+        unique_together = ('product', 'user')
+
+# ProductHasFreeDeliery: indicates locations for which a product supports free deliery.
+class ProductFreeDelivery(models.Model):
+    product = models.ForeignKey(
+        Product,
+        related_name='free_delivery_locations',
+        on_delete=models.CASCADE
+    )
+    location = models.TextField()#will be changed to locations
