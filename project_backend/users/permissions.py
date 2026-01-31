@@ -1,7 +1,7 @@
 # users/permissions.py
 
 from rest_framework.permissions import BasePermission
-from project_backend.users.models import UserRole
+from .models import UserRole
 
 
 class HasUserRole(BasePermission):
