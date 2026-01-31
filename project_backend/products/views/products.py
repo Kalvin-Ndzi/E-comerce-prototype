@@ -104,6 +104,7 @@ class ProductImageView(APIView):
         Upload image for a variant.
         """
         variant = get_object_or_404(ProductVariant, id=variant_id)
+        print('it is here')
         product = variant.product
 
         # Only admin or vendor (owner) can upload
